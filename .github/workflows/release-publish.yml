@@ -18,7 +18,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Re-verify at merge time, in case the draft assets changed after the PR check.
       - name: Verify draft release against manifest
