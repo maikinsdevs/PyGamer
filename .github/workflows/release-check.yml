@@ -6,8 +6,11 @@ on:
   pull_request:
     branches: [main]
 
+# contents: write is needed only so GITHUB_TOKEN can SEE draft releases
+# (the API hides drafts from read-only tokens). The job never writes.
+# PRs from forks still get a read-only token, so they fail closed.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:

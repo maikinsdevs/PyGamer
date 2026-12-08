@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "files": [
+    {
+      "name": "MyApp-0.1.0-setup.exe",
+      "sha256": "621a1b901c141ee8282e4844d4d83f8662448535a5236afe500e2baf328ac867"
+    },
+    {
+      "name": "MyApp-0.1.0-portable.exe",
+      "sha256": "59981009d3c2106ffdd2c8b5a6629cfa7d2af4653b7b960ab0b42b1081b06084"
+    }
+  ]
+}
