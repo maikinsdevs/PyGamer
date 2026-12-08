@@ -1,0 +1,36 @@
+name: Release check
+
+# Runs on EVERY PR to main so it can be a required status check without
+# blocking unrelated PRs. It only does real work when the manifest changed.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Did the manifest change?
+        id: changed
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if git diff --quiet "origin/$BASE...HEAD" -- release/manifest.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Manifest unchanged, nothing to verify."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify draft release against manifest
+        if: steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/verify-release.sh dl

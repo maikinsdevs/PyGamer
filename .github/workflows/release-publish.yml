@@ -1,0 +1,65 @@
+name: Publish release
+
+# Fires only when a merge to main changes the manifest.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "release/manifest.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Re-verify at merge time, in case the draft assets changed after the PR check.
+      - name: Verify draft release against manifest
+        id: verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/verify-release.sh dl
+
+      # Checksums are generated here from the files that will actually be published.
+      - name: Generate SHA256SUMS
+        working-directory: dl
+        run: sha256sum *.exe > SHA256SUMS && cat SHA256SUMS
+
+      - name: Attach SHA256SUMS to the draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RELEASE_ID: ${{ steps.verify.outputs.release_id }}
+        run: |
+          # Remove a previous SHA256SUMS (e.g. on a workflow re-run)
+          old=$(gh api "repos/$REPO/releases/$RELEASE_ID" \
+                  --jq '.assets[] | select(.name == "SHA256SUMS") | .id')
+          if [[ -n "$old" ]]; then
+            gh api --method DELETE "repos/$REPO/releases/assets/$old"
+          fi
+          gh api --method POST \
+            "https://uploads.github.com/repos/$REPO/releases/$RELEASE_ID/assets?name=SHA256SUMS" \
+            -H "Content-Type: text/plain" \
+            --input dl/SHA256SUMS
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RELEASE_ID: ${{ steps.verify.outputs.release_id }}
+          TAG: ${{ steps.verify.outputs.tag }}
+        run: |
+          # Publishing creates the tag; target_commitish pins it to the merge commit.
+          gh api --method PATCH "repos/$REPO/releases/$RELEASE_ID" \
+            -F draft=false \
+            -f tag_name="$TAG" \
+            -f target_commitish="$GITHUB_SHA" \
+            -f make_latest=true
+          echo "Published $TAG"
