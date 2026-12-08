@@ -4,8 +4,8 @@
 
 ## Downloads
 
-- **Installer:** `MyApp-X.Y.Z-setup.exe`
-- **Portable:** `MyApp-X.Y.Z-portable.exe`
+- **Installer:** `PyGamer-Server-X.Y.Z-setup.exe`
+- **Portable:** `PyGamer-Server-X.Y.Z-portable.exe`
 - **Checksums:** `SHA256SUMS`
 
 ## If your browser or antivirus flags the download
@@ -16,4 +16,4 @@ This build is not code-signed yet, so Chrome or Windows SmartScreen may warn abo
 2. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 3. To check your copy is the real one, run this in PowerShell and compare with `SHA256SUMS`:
 
-   `Get-FileHash .\MyApp-X.Y.Z-setup.exe -Algorithm SHA256`
+   `Get-FileHash .\PyGamer-Server-X.Y.Z-setup.exe -Algorithm SHA256`
