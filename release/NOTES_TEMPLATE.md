@@ -5,7 +5,7 @@
 ## Downloads
 
 - **Installer:** `PyGamer-Server-X.Y.Z-setup.exe`
-- **Portable:** `PyGamer-Server-X.Y.Z-portable.exe`
+- **Portable:** `PyGamer-Server-X.Y.Z-portable.zip`: unzip anywhere and run `pygamer-server.exe`. Keep `ViGEmClient.dll` in the same folder; the server needs it to create the virtual controller.
 - **Checksums:** `SHA256SUMS`
 
 ## If your browser or antivirus flags the download
