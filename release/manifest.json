@@ -1,13 +1,13 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "files": [
     {
-      "name": "MyApp-0.1.0-setup.exe",
-      "sha256": "621a1b901c141ee8282e4844d4d83f8662448535a5236afe500e2baf328ac867"
+      "name": "PyGamer-Server-0.1.1-setup.exe",
+      "sha256": "a72f20dc7539a043d3889c0a7de8906b785a553fffa0a730542efc7cdfde8609"
     },
     {
-      "name": "MyApp-0.1.0-portable.exe",
-      "sha256": "59981009d3c2106ffdd2c8b5a6629cfa7d2af4653b7b960ab0b42b1081b06084"
+      "name": "PyGamer-Server-0.1.1-portable.zip",
+      "sha256": "2740e2de796f48d39ca6a6a0bb073d26e04fa56eace7042d245b2faff0549703"
     }
   ]
 }
