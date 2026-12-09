@@ -30,7 +30,8 @@ jobs:
       # Checksums are generated here from the files that will actually be published.
       - name: Generate SHA256SUMS
         working-directory: dl
-        run: sha256sum *.exe > SHA256SUMS && cat SHA256SUMS
+        # Exactly the manifest's files (names are validated: no spaces), whether .exe or .zip.
+        run: jq -r '.files[].name' ../release/manifest.json | xargs sha256sum > SHA256SUMS && cat SHA256SUMS
 
       - name: Attach SHA256SUMS to the draft
         env:

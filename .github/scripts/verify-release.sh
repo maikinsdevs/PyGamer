@@ -23,15 +23,16 @@ tag="v$version"
   || fail "manifest: .files must contain exactly 2 entries (setup + portable)"
 
 while IFS=$'\t' read -r name sha; do
-  [[ "$name" =~ ^[A-Za-z0-9._-]+\.exe$ ]] || fail "manifest: bad file name '$name'"
+  [[ "$name" =~ ^[A-Za-z0-9._-]+\.(exe|zip)$ ]] || fail "manifest: bad file name '$name'"
   [[ "$name" == *"$version"* ]]            || fail "manifest: '$name' does not contain version $version"
   [[ "$sha" =~ ^[0-9a-f]{64}$ ]]           || fail "manifest: bad sha256 for '$name' (lowercase hex, 64 chars)"
 done < <(jq -r '.files[] | [.name, .sha256] | @tsv' "$MANIFEST")
 
 [[ "$(jq '[.files[].name | select(endswith("-setup.exe"))]    | length' "$MANIFEST")" -eq 1 ]] \
   || fail "manifest: need exactly one *-setup.exe"
-[[ "$(jq '[.files[].name | select(endswith("-portable.exe"))] | length' "$MANIFEST")" -eq 1 ]] \
-  || fail "manifest: need exactly one *-portable.exe"
+# The portable build may be a bare exe or a zip (exe + the DLLs it loads from its own folder).
+[[ "$(jq '[.files[].name | select(endswith("-portable.exe") or endswith("-portable.zip"))] | length' "$MANIFEST")" -eq 1 ]] \
+  || fail "manifest: need exactly one *-portable.exe or *-portable.zip"
 [[ "$(jq '[.files[].name] | unique | length' "$MANIFEST")" -eq 2 ]] \
   || fail "manifest: duplicate file names"
 
